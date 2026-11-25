@@ -8,3 +8,53 @@ body {
     background: #fff6fa;
     color: #393044;
 }
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #713b8b;
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+.brand {
+    padding: 5px, 10px,30px;
+}
+
+.brand h1 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+.brand p {
+    color: #ead9f0;
+    font-size: 13px;
+}
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+}
+.sidebar nav a {
+    display: block;
+    padding: 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+.sidebar nav a:hover,.sidebar nav a.active{
+    background: #a76abb;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px, 10px,5px;
+    color: #ead9f0;
+    line-height: 1.8;
+}
