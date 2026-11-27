@@ -186,3 +186,54 @@ button {
 .product-info button:hover {
     background: #713b83;
 }
+.cart-area h2 {
+    color: #713b83;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+.cart-item button{
+    padding: 5px 9px;
+    border: none;
+    border-radius: 5px;
+    background: #eedcf2;
+    color: #713b83;
+}
+.cart-area h3 {
+    margin: 18px 0;
+}
+.checkout-btn,.clear-btn {
+     width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+}
+.checkout-btn {
+    background: #713b83;
+}
+.clear-btn {
+    background: #d8799f;
+}
+
+#productForm {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 550px;
+    margin-bottom: 25px;
+}
+#productForm button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #713b83;
+    color: white;
+    border-radius: 7px;
+}
