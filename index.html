@@ -14,52 +14,55 @@
                 <p>Gift Shop POS</p><br>
             </div>
             <nav>
-                <a href="#" data-page="dashboard">🏡 Dashboard</a>
-                <a href="#" data-page="pos">🛒 POS / Billing</a>
-                <a href="#" data-page="products">🎁 Products</a>
-                <a href="#" data-page="orders">🗒️ Sales Histroy</a>
+                <button onclick="showPage('dashboard')">🏠 Dashboard</button>
+                <button onclick="showPage('pos')">🛒 POS / Billing</button>
+                <button onclick="showPage('products')">🎁 Products</button>
+                <button onclick="showPage('inventory')">📦 Inventory</button>
+                <button onclick="showPage('reports')">📊 Reports</button>
             </nav>
 
             <div class="sidebar-footer">
                 <p>Made With 💜</p>
             </div>
         </aside>
-    </div>
-
+   
     <main class="main-content">
         <header class="topbar">
-            <div>
-                <h1 id="pageTitle">Dashboard</h1>
-                <p>Welcome to Petal Promise!</p>
-            </div>
-            <div class="admin">
-                👩‍💼Admin
-            </div>
+            <h1>Petal Promise</h1>
+            <span>Gift Shop Management System 💜</span>
         </header>
-    </main>
 
-    <section id="dashboard" class="page active-page">
-        <div clas="summary-cards">
+    <section id="dashboard" class="page">
+        <h2>Dashboard</h2>
 
-            <div class="summary-card">
-                <span>Total Sales</span>
-                <h2 id="totalSales">Rs.0.00</h2>
-                <p>Completed sales</p>
-            </div>
-
-            <div class="summary-card">
-                <span>Total Orders</span>
-                <h2 id="totalOrders">0</h2>
-                <p>Completed orders</p>
-            </div>
-
-            <div class="summary-card">
-                <span>Products</span>
+        <div class="summary-cards">
+             <div class="summary-card">
+                <h3>Total Products</h3>
                 <h2 id="totalProducts">0</h2>
-                <p></p>
+            </div>
+            <div class="summary-card">
+                <h3>Today's Sales</h3>
+                <h2 id="todaySales">Rs.0</h2>
+            </div>
+
+           <div class="summary-card">
+                <h3>Total Orders</h3>
+                <h2 id="totalOrders">0</h2>
             </div>
             
+            <div class="summary-card">
+                <h3>Low Stock</h3>
+                <h2 id="totalStock">0</h2>
+            </div>
         </div>
-    </section>
+        <h2>Welcome to Petal Promise</h2>
+        <p>Select POS / Billing to start a new sale.</p>
+        </section>
+
+       
+    </main>
+    </div> 
+
+    <script src="script.js"></script>
 </body>
 </html>
