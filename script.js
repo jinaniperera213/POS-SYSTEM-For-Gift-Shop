@@ -364,3 +364,75 @@ function deleteProduct(id) {
     displayCart();
     updateDashboard();
 }
+function displayInventory() {
+    const container = document.getElementById("inventoryList");
+    container.innerHTML = "";
+    products.forEach(product => {
+        container.innerHTML += `
+            <div class="inventory-item">
+                <b>${product.name}</b>
+
+                <p>Category: ${product.category}</p>
+
+                <p>Available Stock: ${product.qty}</p>
+
+                <p>${product.qty <= 5 ? "⚠️ Low Stock": "✅ Stock Available"}</p>
+
+            </div>
+        `;
+    });
+}
+function displayReports() {
+    const container = document.getElementById("salesReports");
+
+    container.innerHTML = "";
+
+    if (sales.length === 0) {
+        container.innerHTML = "<p>No sales yet.</p>";
+        return;
+    }
+
+    sales.slice().reverse().forEach(sale => {
+
+        container.innerHTML += `
+            <div class="report-item">
+
+                <h3>Order #${sale.id}</h3>
+                <p>Customer: ${sale.customer}</p>
+                <p>Phone: ${sale.phone}</p>
+                <p>Date: ${sale.date}</p>
+                <p>Delivery: ${sale.delivery}</p>
+                <p>Payment: ${sale.payment}</p>
+                <p>Total: Rs. ${sale.total.toLocaleString("en-US")}</p>
+
+            </div>
+        `;
+    });
+}
+function updateDashboard() {
+    document.getElementById("totalProducts").innerText =
+        products.length;
+
+    const today = new Date().toLocaleDateString();
+
+    const todaySales = sales
+        .filter(sale => sale.date === today)
+        .reduce((sum, sale) => sum + sale.total, 0);
+
+    document.getElementById("todaySales").innerText =
+        "Rs. " + todaySales.toLocaleString("en-US");
+
+    document.getElementById("totalOrders").innerText =
+        sales.length;
+
+    const lowStockCount = products.filter(p => p.qty <= 5).length;
+
+    document.getElementById("lowStock").innerText =
+        lowStockCount;
+}
+
+updateDashboard();
+displayManageProducts();
+displayManageProducts();
+displayInventory();
+displayReports();

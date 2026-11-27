@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Petal Promise - Gift Shop POS</title>
+
     <link rel ="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +12,7 @@
         <aside class="sidebar">
             <div class="brand">
                 <h1>🌸Petal Promise</h1>
-                <p class="small">Gift Shop POS</p><br>
+                <p class="small">Gift Shop POS</p>
             </div>
             <nav>
                 <button onclick="showPage('dashboard')">🏠 Dashboard</button>
@@ -27,6 +28,7 @@
         </aside>
    
         <main class="main-content">
+
             <header class="topbar">
                 <h1>Petal Promise</h1>
                 <span>Gift Shop Management System 💜</span>
@@ -37,6 +39,7 @@
                 <h2>Dashboard</h2>
 
                 <div class="summary-cards">
+                    
                     <div class="summary-card">
                         <h3>Total Products</h3>
                         <h2 id="totalProducts">0</h2>
@@ -63,6 +66,7 @@
        <!--POS Section-->
        <section id="pos" class="page hidden">
             <h2>POS / Billing</h2>
+
             <div class="pos-layout">
                 <div class="productArea">
                     <input type="text" id="searchInput" placeholder="Search Products" oninput="displayPOSProducts()">
