@@ -52,3 +52,33 @@ nav button {
 nav button:hover{
     background: #a65ba8;
 }
+
+.sidebar-footer{
+    margin-top: auto;
+    padding: 350px 10px 5px;
+    color: #ead9f0;
+    line-height: 1.8;
+}
+
+.main {
+    flex: 1;
+    padding: 25px;
+    min-width: 0;
+}
+header {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap:10px;
+}
+header h1 {
+    color: #713b83;
+}
+
+header span {
+    color:#a65ba8
+}
