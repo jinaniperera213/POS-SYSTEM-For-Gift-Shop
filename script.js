@@ -308,3 +308,59 @@ document.getElementById("productForm").addEventListener("submit", function(e) {
     displayManageProducts();
     updateDashboard();
 });
+
+function displayManageProducts() {
+    const container = document.getElementById("manageProducts");
+    container.innerHTML = "";
+    products.forEach(product => {
+
+        container.innerHTML += `
+            <div class="product-card">
+                <img src="${product.image}"
+                     alt="${product.name}"
+                     onerror="this.src='https://placehold.co/300x200/f5d8ed/713b83?text=Product'">
+
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p>${product.category}</p>
+                    <p>Buying: Rs. ${product.buying}</p>
+                    <p>Selling: Rs. ${product.selling}</p>
+                    <p>Quantity: ${product.qty}</p>
+
+                    <button class="edit-btn" onclick="editProduct(${product.id})"> Edit </button>
+                    <button class="delete-btn" onclick="deleteProduct(${product.id})"> Delete </button>
+                     </div>
+            </div>
+        `;
+    });
+}
+
+function editProduct(id) {
+    const product = products.find(p => p.id === id);
+
+    if (!product) return;
+
+    document.getElementById("editId").value = product.id;
+    document.getElementById("productName").value = product.name;
+    document.getElementById("productCategory").value = product.category;
+    document.getElementById("buyingPrice").value = product.buying;
+    document.getElementById("sellingPrice").value = product.selling;
+    document.getElementById("productQty").value = product.qty;
+    document.getElementById("productImage").value = product.image;
+
+    document.getElementById("saveButton").innerText = "Update Product";
+    window.scrollTo(0, 0);
+}
+
+function deleteProduct(id) {
+    if (!confirm("Are you sure you want to delete this product?")) {
+        return;
+    }
+    products = products.filter(p => p.id !== id);
+    cart = cart.filter(item => item.id !== id);
+
+    saveProducts();
+    displayManageProducts();
+    displayCart();
+    updateDashboard();
+}
