@@ -141,3 +141,170 @@ function addToCart(id) {
 
     displayCart();
 }
+function displayCart() {
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+
+                <div>
+                    <b>${item.name}</b>
+                    <p>Rs. ${item.price} × ${item.quantity}</p>
+                </div>
+
+                <div>
+                    <button onclick="changeQuantity(${item.id}, -1)">−</button>
+
+                    ${item.quantity}
+
+                    <button onclick="changeQuantity(${item.id}, 1)">+</button>
+
+                    <button onclick="removeFromCart(${item.id})">×</button>
+                </div>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("cartTotal").innerText =
+        total.toLocaleString("en-US");
+}
+
+function changeQuantity(id, amount) {
+    const item = cart.find(p => p.id === id);
+    const product = products.find(p => p.id === id);
+
+    if (!item || !product) return;
+
+    if (amount > 0 && item.quantity >= product.qty) {
+        alert("Not enough stock!");
+        return;
+    }
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    displayCart();
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    displayCart();
+}
+function clearCart() {
+    cart = [];
+    displayCart();
+}
+function checkout() {
+     if (cart.length === 0) {
+        alert("Please select products first!");
+        return;
+    }
+    const customer = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const delivery = document.getElementById("deliveryType").value;
+    const payment = document.getElementById("paymentMethod").value;
+
+    if (!customer || !phone) {
+        alert("Please enter customer details!");
+        return;
+    }
+
+    for (let item of cart) {
+        const product = products.find(p => p.id === item.id);
+
+        if (!product || product.qty < item.quantity) {
+            alert("Insufficient stock for " + item.name);
+            return;
+        }
+    }
+
+    const total = cart.reduce((sum, item) => {
+        return sum + item.price * item.quantity;
+    }, 0);
+
+    const sale = {
+        id: Date.now(),
+        customer: customer,
+        phone: phone,
+        delivery: delivery,
+        payment: payment,
+        items: [...cart],
+        total: total,
+        date: new Date().toLocaleDateString()
+    };
+     cart.forEach(item => {
+         const product = products.find(p => p.id === item.id);
+         product.qty -= item.quantity;
+    });
+
+    sales.push(sale);
+    saveProducts();
+    saveSales();
+
+    alert( "Sale Completed Successfully!\n" + "Customer: " + customer + "\nTotal: Rs. " + total.toLocaleString("en-US"));
+
+    cart = [];
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+
+    displayCart();
+    displayPOSProducts();
+    updateDashboard();
+}
+document.getElementById("productForm").addEventListener("submit", function(e) {
+     e.preventDefault();
+
+    const editId = document.getElementById("editId").value;
+    const name = document.getElementById("productName").value.trim();
+    const category = document.getElementById("productCategory").value;
+    const buying = Number(document.getElementById("buyingPrice").value);
+    const selling = Number(document.getElementById("sellingPrice").value);
+    const qty = Number(document.getElementById("productQty").value);
+    const image = document.getElementById("productImage").value.trim();
+
+    if (buying < 0 || selling < 0 || qty < 0) {
+        alert("Please enter valid prices and quantity.");
+        return;
+    }
+
+    const product = {
+        id: editId ? Number(editId) : Date.now(),
+        name,
+        category,
+        buying,
+        selling,
+        qty,
+        image
+    };
+
+    if (editId) {
+        products = products.map(p =>
+            p.id === Number(editId) ? product : p
+        );
+        alert("Product Updated!");
+    } else {
+        products.push(product);
+        alert("Product Added Successfully!");
+    }
+
+    saveProducts();
+    this.reset();
+
+    document.getElementById("editId").value = "";
+    document.getElementById("saveButton").innerText = "Add Product";
+
+    displayManageProducts();
+    updateDashboard();
+});
