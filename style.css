@@ -114,3 +114,75 @@ header span {
 .summary-card h2{
      color: #713b83;
 }
+
+input,select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #dfc5e2;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+input:focus,select:focus {
+    border-color: #a65ba8;
+}
+button {
+    cursor: pointer;
+}
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+.filters button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 20px;
+    background: #eedcf2;
+    color: #713b83;
+}
+.filters button:hover {
+    background: #713b83;
+    color: white;
+}
+.product-card {
+    background: white;
+    border: 1px solid #f0d8eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px #ead6e8;
+}
+.product-card img {
+     width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+}
+.product-info {
+    padding: 12px;
+}.product-info h3 {
+    color: #713b83;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.product-info p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.product-info button {
+    width: 100%;
+    padding: 9px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 7px;
+    background: #a65ba8;
+    color: white;
+}
+
+.product-info button:hover {
+    background: #713b83;
+}
