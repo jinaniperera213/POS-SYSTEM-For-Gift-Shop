@@ -11,7 +11,7 @@
         <aside class="sidebar">
             <div class="brand">
                 <h1>🌸Petal Promise</h1>
-                <p>Gift Shop POS</p><br>
+                <p class="small">Gift Shop POS</p><br>
             </div>
             <nav>
                 <button onclick="showPage('dashboard')">🏠 Dashboard</button>
@@ -26,112 +26,127 @@
             </div>
         </aside>
    
-    <main class="main-content">
-        <header class="topbar">
-            <h1>Petal Promise</h1>
-            <span>Gift Shop Management System 💜</span>
-        </header>
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Petal Promise</h1>
+                <span>Gift Shop Management System 💜</span>
+            </header>
 
-    <section id="dashboard" class="page">
-        <h2>Dashboard</h2>
+            <!--Dashboard-->
+            <section id="dashboard" class="page">
+                <h2>Dashboard</h2>
 
-        <div class="summary-cards">
-             <div class="summary-card">
-                <h3>Total Products</h3>
-                <h2 id="totalProducts">0</h2>
-            </div>
-            <div class="summary-card">
-                <h3>Today's Sales</h3>
-                <h2 id="todaySales">Rs.0</h2>
-            </div>
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h3>Total Products</h3>
+                        <h2 id="totalProducts">0</h2>
+                    </div>
+                <div class="summary-card">
+                    <h3>Today's Sales</h3>
+                    <h2 id="todaySales">Rs.0</h2>
+                </div>
 
-           <div class="summary-card">
-                <h3>Total Orders</h3>
-                <h2 id="totalOrders">0</h2>
-            </div>
+                <div class="summary-card">
+                    <h3>Total Orders</h3>
+                    <h2 id="totalOrders">0</h2>
+                </div>
             
-            <div class="summary-card">
-                <h3>Low Stock</h3>
-                <h2 id="totalStock">0</h2>
-            </div>
-        </div>
-        <h2>Welcome to Petal Promise</h2>
-        <p>Select POS / Billing to start a new sale.</p>
+                <div class="summary-card">
+                    <h3>Low Stock</h3>
+                    <h2 id="totalStock">0</h2>
+                </div>
+            
+            <h2>Welcome to Petal Promise</h2>
+            <p>Select POS / Billing to start a new sale.</p>
         </section>
 
        <!--POS Section-->
        <section id="pos" class="pageHidden">
-        <h2>POS / Billing</h2>
-        <div class="pos-layout">
-            <div class="productArea">
-                <input type="text" id="searchInput" placeholder="Search Products" oninput="displayPOSProducts()">
+            <h2>POS / Billing</h2>
+            <div class="pos-layout">
+                <div class="productArea">
+                    <input type="text" id="searchInput" placeholder="Search Products" oninput="displayPOSProducts()">
 
-                <div class="filters">
-                    <button onclick="filterCategory('All')">All</button>
-                    <button onclick="filterCategory('Flowers')">Flowers</button>
-                    <button onclick="filterCategory('Mini Bouquets')">Mini Bouquets</button>
-                    <button onclick="filterCategory('Chocolates')">Chocolates</button>
-                    <button onclick="filterCategory('Cakes')">Cakes</button>
-                    <button onclick="filterCategory('Cup Cakes')">Cup Cakes</button>
-                    <button onclick="filterCategory('Soft Toys')">Soft Toys</button>
-                    <button onclick="filterCategory('Gift Boxes')">Gift Boxes</button>
+                    <div class="filters">
+                        <button onclick="filterCategory('All')">All</button>
+                        <button onclick="filterCategory('Flowers')">Flowers</button>
+                        <button onclick="filterCategory('Mini Bouquets')">Mini Bouquets</button>
+                        <button onclick="filterCategory('Chocolates')">Chocolates</button>
+                        <button onclick="filterCategory('Cakes')">Cakes</button>
+                        <button onclick="filterCategory('Cup Cakes')">Cup Cakes</button>
+                        <button onclick="filterCategory('Soft Toys')">Soft Toys</button>
+                        <button onclick="filterCategory('Gift Boxes')">Gift Boxes</button>
+                    </div>
+                    <div id="productGrid" class="product-grid"></div>
                 </div>
-                <div id="productGrid" class="product-grid"></div>
+
+                <div class="cart-area">
+                    <h2>🛒 Shopping Cart</h2>
+                    <div id="cartItems"></div>
+                    <hr>
+                    <h3>Total: Rs. <span id="cartTotal">0</span></h3>
+
+                    <input type="text" id="customerName" placeholder="Customer Name">
+                    <input type="text" id="customerPhone" placeholder="Phone Number">
+
+                    <select id="deliveryType">
+                        <option value="Pickup">Customer Collection</option>
+                        <option value="Delivery">Delivery</option>
+                    </select>
+                    <select id="paymentMethod">
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                    </select>
+
+                    <button class="checkout-btn" onclick="checkout()">Complete Sale</button>
+                    <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+                </div>
             </div>
-
-            <div class="cart-area">
-                <h2>🛒 Shopping Cart</h2>
-                <div id="cartItems"></div>
-                <hr>
-                <h3>Total: Rs. <span id="cartTotal">0</span></h3>
-
-                <input type="text" id="customerName" placeholder="Customer Name">
-                <input type="text" id="customerPhone" placeholder="Phone Number">
-
-                <select id="deliveryType">
-                    <option value="Pickup">Customer Collection</option>
-                    <option value="Delivery">Delivery</option>
-                </select>
-                <select id="paymentMethod">
-                    <option value="Cash">Cash</option>
-                    <option value="Bank Transfer">Bank Transfer</option>
-                </select>
-
-                <button class="checkout-btn" onclick="checkout()">Complete Sale</button>
-                <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
-             </div>
-         </div>
-       </section>
+        </section>
 
        <!--Product Section-->
        <section id="products" class="pageHidden">
-        <h2>Product Management</h2>
-        <form id="productForm">
-            <input type="hidden" id="productName" placeholder="Product Name" required>
+            <h2>Product Management</h2>
+            <form id="productForm">
+                <input type="hidden" id="productName" placeholder="Product Name" required>
 
-            <select id="productCategory" required>
-                <option value="">Select Categeory</option>
-                <option>Flowers</option>
-                <option>Mini Bouquets</option>
-                <option>Chocolates</option>
-                <option>Cakes</option>
-                <option>Cup Cakes</option>
-                <option>Soft Toys</option>
-                <option>Gift Boxes</option>
-            </select>
+                <select id="productCategory" required>
+                    <option value="">Select Categeory</option>
+                    <option>Flowers</option>
+                    <option>Mini Bouquets</option>
+                    <option>Chocolates</option>
+                    <option>Cakes</option>
+                    <option>Cup Cakes</option>
+                    <option>Soft Toys</option>
+                    <option>Gift Boxes</option>
+                </select>
 
-            <input type="number" id="buyingPrice" placeholder="Buying Priice" min="0" required>
-            <input type="number" id="sellingPrice" placeholder="Selling Priice" min="0" required>
-            <input type="number" id="productQty" placeholder="Quantity" min="0" required>
-            <input type="url" id="productImage" placeholder="Product Image" min="0" required>
+                <input type="number" id="buyingPrice" placeholder="Buying Priice" min="0" required>
+                <input type="number" id="sellingPrice" placeholder="Selling Priice" min="0" required>
+                <input type="number" id="productQty" placeholder="Quantity" min="0" required>
+                <input type="url" id="productImage" placeholder="Product Image" min="0" required>
 
-            <button type="submit" id="saveButton">Add Product</button>
-         </form>
-         <h3>Saved Products</h3>
-         <div id="manageProducts" class="product-grid"></div>
-       </section>
-       
-    </main>
+                <button type="submit" id="saveButton">Add Product</button>
+            </form>
+
+            <h3>Saved Products</h3>
+
+            <div id="manageProducts" class="product-grid"></div>
+
+        </section>
+
+       <!--Inventory Section-->
+        <section id="inventory" class="pageHidden">
+            <h2>Inventory</h2>
+            <div id="inventoryList"></div>
+        </section>
+
+        <!--Report Section-->
+        <section id="reports" class="pageHidden">
+            <h2>Sales Reports</h2>
+            <div id="salesReports"></div>
+        </section>
+      </main>
     </div> 
 
     <script src="script.js"></script>
