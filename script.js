@@ -6,7 +6,7 @@ const sampleProducts = [
         cost:2250,
         selling: 2850,
         qty:3,
-        image:"Images\Flower1.jpeg"
+        image:"Images/Flower1.jpeg"
     },
     {
         id: 2,
@@ -15,7 +15,7 @@ const sampleProducts = [
         cost:1450,
         selling: 1950,
         qty:5,
-        image:"Images\flower 3.jpeg"
+        image:"Images/flower 3.jpeg"
     },
      {
         id: 3,
@@ -24,7 +24,7 @@ const sampleProducts = [
         cost:550,
         selling: 850,
         qty:5,
-        image:"Images\FLower5.jpeg"
+        image:"Images/FLower5.jpeg"
     },
      {
         id: 4,
@@ -33,7 +33,7 @@ const sampleProducts = [
         cost:1450,
         selling: 1950,
         qty:6,
-        image:"Images\SoftToy3.jpg"
+        image:"Images/SoftToy3.jpg"
     },
     {
         id: 5,
@@ -42,7 +42,7 @@ const sampleProducts = [
         cost:1500,
         selling: 2200,
         qty:2,
-        image:"Images\Cake3.jpeg"
+        image:"Images/Cake3.jpeg"
     },
      {
         id: 6,
@@ -51,7 +51,7 @@ const sampleProducts = [
         cost:3000,
         selling: 3800,
         qty:2,
-        image:"Images\Cake3.jpeg"
+        image:"Images/Cake3.jpeg"
     },
     
     
@@ -63,6 +63,22 @@ if(!products) {
     products= sampleProducts;
     saveProducts();
 }
+const imageFix = {
+    1: "Images/Flower1.jpeg",
+    2: "Images/flower 3.jpeg",
+    3: "Images/Flower5.jpeg",
+    4: "Images/SoftToy3.jpg",
+    5: "Images/Cake3.jpeg",
+    6: "Images/Giftpack.jpg"
+};
+
+products.forEach(product => {
+    if (imageFix[product.id]) {
+        product.image = imageFix[product.id];
+    }
+});
+
+saveProducts();
 
 let cart = [];
 let sales = JSON.parse(localStorage.getItem("petalPromiseSales")) || [];
@@ -119,7 +135,7 @@ function displayPOSProducts(){
         grid.innerHTML += `
         <div class ="product-card">
             <img src="${product.image}" alt ="${product.name}">
-            
+
             <div class ="product-info">
                 <h3> ${product.name}</h3>
 
