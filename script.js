@@ -6,23 +6,61 @@ const sampleProducts = [
         cost:2250,
         selling: 2850,
         qty:3,
-        image:
+        image:"Images\Flower1.jpeg"
     },
     {
         id: 2,
-        name:" Bouquet",
+        name:"Purple Flower Bouquet",
         category:"Flowers",
-        cost:1800,
-        selling: 2500,
-        qty:3,
-        image:
+        cost:1450,
+        selling: 1950,
+        qty:5,
+        image:"Images\flower 3.jpeg"
     },
+     {
+        id: 3,
+        name:"Pink Rose Bouquet",
+        category:"Flowers",
+        cost:550,
+        selling: 850,
+        qty:5,
+        image:"Images\FLower5.jpeg"
+    },
+     {
+        id: 4,
+        name:"Teddy Bear no.1",
+        category:"Soft Toys",
+        cost:1450,
+        selling: 1950,
+        qty:6,
+        image:"Images\SoftToy3.jpg"
+    },
+    {
+        id: 5,
+        name:"Pink Birthday Cake (500g)",
+        category:"Cakes",
+        cost:1500,
+        selling: 2200,
+        qty:2,
+        image:"Images\Cake3.jpeg"
+    },
+     {
+        id: 6,
+        name:"Gift Pack No.1",
+        category:"Gift Boxes",
+        cost:3000,
+        selling: 3800,
+        qty:2,
+        image:"Images\Cake3.jpeg"
+    },
+    
+    
 ];
 
-let produts = JSON.parse(localStorage.getItem("petalPromiseProducts"));
+let products = JSON.parse(localStorage.getItem("petalPromiseProducts"));
 
-if(!produts) {
-    produts= sampleProducts;
+if(!products) {
+    products= sampleProducts;
     saveProducts();
 }
 
@@ -32,7 +70,7 @@ let sales = JSON.parse(localStorage.getItem("petalPromiseSales")) || [];
 let selectedCategory = "All";
 
 function saveSales(){
-    localStorage.setItem("petalPromisSales",JSON.stringify(sales));
+    localStorage.setItem("petalPromiseSales", JSON.stringify(sales));
 }
 
 function showPage(pageName) {
@@ -43,14 +81,14 @@ function showPage(pageName) {
     document.getElementById(pageName).classList.remove("hidden");
 
     if(pageName === "dashboard"){
-        updatedDashboard();
+        updateDashboard();
     }
     if(pageName === "pos"){
-        displayPOSProduts();
-        displyCart();
+        displayPOSProducts();
+        displayCart();
     }
-    if(pageName === "produts"){
-        displayManageProudts();
+    if(pageName === "products"){
+         displayManageProducts();
     }
     if(pageName === "inventory"){
         displayInventory();
@@ -66,7 +104,7 @@ function displayPOSProducts(){
     const search = document.getElementById("searchInput").value.toLowerCase();
     grid.innerHTML = "";
 
-    const filteredProduts = produts.filter(produt =>{
+    const filteredProduts = products.filter(produt => {
         const matchesCategory = selectedCategory === "All" || produt.category === selectedCategory;
         const matchesSearch = produt.name.toLowerCase().includes(search);
         return matchesCategory && matchesSearch;
@@ -77,12 +115,12 @@ function displayPOSProducts(){
         return;
     }
 
-    filteredProduts.forEach(produt =>{
+    filteredProduts.forEach(product =>{
         grid.innerHTML += `
         <div class ="product-card">
-            <img src="${produt.image}" alt ="${produt.name}" onerror="this.src='https://placehold.co/300x200/f5d8ed/713b83?text=Product'">
-
-            <div class ="Product-info">
+            <img src="${product.image}" alt ="${product.name}">
+            
+            <div class ="product-info">
                 <h3> ${product.name}</h3>
 
                     <p>${product.category}</p>
@@ -179,7 +217,7 @@ function displayCart() {
 
 function changeQuantity(id, amount) {
     const item = cart.find(p => p.id === id);
-    const product = products.find(p => p.id === id);
+   const product = products.find(p => p.id === id);
 
     if (!item || !product) return;
 
@@ -269,12 +307,12 @@ document.getElementById("productForm").addEventListener("submit", function(e) {
     const editId = document.getElementById("editId").value;
     const name = document.getElementById("productName").value.trim();
     const category = document.getElementById("productCategory").value;
-    const buying = Number(document.getElementById("buyingPrice").value);
+    const cost = Number(document.getElementById("costPrice").value);
     const selling = Number(document.getElementById("sellingPrice").value);
     const qty = Number(document.getElementById("productQty").value);
     const image = document.getElementById("productImage").value.trim();
 
-    if (buying < 0 || selling < 0 || qty < 0) {
+    if (cost < 0 || selling < 0 || qty < 0) {
         alert("Please enter valid prices and quantity.");
         return;
     }
@@ -283,7 +321,7 @@ document.getElementById("productForm").addEventListener("submit", function(e) {
         id: editId ? Number(editId) : Date.now(),
         name,
         category,
-        buying,
+        cost,
         selling,
         qty,
         image
@@ -308,6 +346,9 @@ document.getElementById("productForm").addEventListener("submit", function(e) {
     displayManageProducts();
     updateDashboard();
 });
+function saveProducts() {
+    localStorage.setItem("petalPromiseProducts", JSON.stringify(products));
+}
 
 function displayManageProducts() {
     const container = document.getElementById("manageProducts");
@@ -323,7 +364,7 @@ function displayManageProducts() {
                 <div class="product-info">
                     <h3>${product.name}</h3>
                     <p>${product.category}</p>
-                    <p>Buying: Rs. ${product.buying}</p>
+                    <p>Buying: Rs. ${product.cost}</p>
                     <p>Selling: Rs. ${product.selling}</p>
                     <p>Quantity: ${product.qty}</p>
 
@@ -343,7 +384,7 @@ function editProduct(id) {
     document.getElementById("editId").value = product.id;
     document.getElementById("productName").value = product.name;
     document.getElementById("productCategory").value = product.category;
-    document.getElementById("buyingPrice").value = product.buying;
+    document.getElementById("costPrice").value = product.cost;
     document.getElementById("sellingPrice").value = product.selling;
     document.getElementById("productQty").value = product.qty;
     document.getElementById("productImage").value = product.image;

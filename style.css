@@ -18,6 +18,8 @@ body {
     color: white;
     padding: 25px 15px;
     flex-shrink:  0;
+    display: flex;
+    flex-direction: column;
 }
 .brand {
     padding: 5px, 10px,30px;
@@ -55,7 +57,7 @@ nav button:hover{
 
 .sidebar-footer{
     margin-top: auto;
-    padding: 350px 10px 5px;
+    padding: 20px 10px 5px;
     color: #ead9f0;
     line-height: 1.8;
 }
@@ -150,7 +152,7 @@ button {
 
 .pos-layout {
     display: grid;
-    grid-template-columns: minmax(0,2fr)minmax(260px,1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
     gap: 20px;
     align-items: start;
 }
