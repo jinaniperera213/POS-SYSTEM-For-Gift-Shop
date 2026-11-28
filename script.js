@@ -1,10 +1,10 @@
 const sampleProducts = [
     {
         id:1,
-        name:"Pink Rose Bouquet",
+        name:"Flower Bouquet with HelloKitty",
         category:"Flowers",
-        cost:1800,
-        selling: 2500,
+        cost:2250,
+        selling: 2850,
         qty:3,
         image:
     },
